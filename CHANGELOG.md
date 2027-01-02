@@ -11,14 +11,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Support raw (LZ77) custom dictionaries: optional second argument of `brotli_dec` / `decompress`,
   optional first argument of the `BrotliDecStream` / `DecompressStream` constructor. Decompresses
-  streams encoded against the same dictionary, e.g. by the brotli CLI's `-D FILE`. Adds about
-  0.9KB to the WASM binary; existing call shapes are unaffected.
+  streams encoded against the same dictionary, e.g. by the brotli CLI's `-D FILE`. Existing
+  call shapes are unaffected.
+- Export the decoder error codes for invalid block switches and compound dictionary references.
 
 ### Changed
 
-- Update `brotli-decompressor` to 5.0.3. A stream whose padding bits after the final metablock are not zero now
-  fails with `BROTLI_DECODER_ERROR_FORMAT_PADDING_2` instead of decoding, which is what RFC 7932 section 9.2 and
-  the reference C implementation require. Streams from standard encoders are unaffected.
+- Update `brotli-decompressor` to 6.4.3. Raw dictionaries remain usable after the decoding
+  window wraps, and copy commands can span the dictionary and decoded output. Nonzero padding
+  bits after the final metablock now correctly fail with `BROTLI_DECODER_ERROR_FORMAT_PADDING_2`.
+  The dependency update adds about 16 KB (raw) and 6.8 KB (gzip) to the WASM binary compared
+  with the 5.0.3 build of the same source.
 
 ## [2.3.2] - 2026-03-14
 
